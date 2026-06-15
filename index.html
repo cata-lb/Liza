@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LegalizaIA — Tu asesora legal IA para Chile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#22C55E;--yellow:#FACC15;--red:#EF4444;--orange:#F97316;
+  --dark:#0B1120;--dark2:#141E30;--dark3:#1E2D45;
+  --white:#fff;--gray:#94A3B8;--gray2:#CBD5E1;
+  --font:'Sora',sans-serif;--serif:'Playfair Display',serif;
+  --radius:12px;--radius-lg:20px;--radius-xl:28px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--dark);color:var(--white);line-height:1.6;overflow-x:hidden}
+
+/* SOCIAL PROOF */
+.social-proof{position:fixed;bottom:24px;left:24px;z-index:50;background:var(--dark2);border:1px solid rgba(34,197,94,.25);border-radius:var(--radius-lg);padding:12px 18px;display:flex;align-items:center;gap:10px;animation:slideUp .5s ease 2s both}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.sp-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 1.5s infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.sp-text{font-size:13px;color:var(--gray2)}
+.sp-text strong{color:var(--white)}
+.sp-close{background:none;border:none;color:var(--gray);cursor:pointer;font-size:16px;padding:0 0 0 6px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 2rem;background:rgba(11,17,32,.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.05)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-lights{display:flex;flex-direction:column;gap:3px}
+.nav-light{width:8px;height:8px;border-radius:50%}
+.nl-r{background:var(--red)}.nl-y{background:var(--yellow)}.nl-g{background:var(--green)}
+.nav-brand{font-size:18px;font-weight:800;color:var(--white);letter-spacing:-0.03em}
+.nav-brand em{font-style:normal;color:var(--green)}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--green)!important;color:var(--dark)!important;padding:9px 20px;border-radius:8px;font-weight:700!important;font-size:13px!important}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 2rem 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 70% 50%,rgba(34,197,94,.06) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 20% 80%,rgba(239,68,68,.04) 0%,transparent 60%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at 60% 50%,black 20%,transparent 70%)}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);color:var(--green);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:1.5rem}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.5s infinite}
+.hero h1{font-size:clamp(2rem,4vw,3.4rem);font-weight:800;line-height:1.1;letter-spacing:-0.04em;margin-bottom:1rem}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero-pain{font-size:18px;font-weight:700;color:var(--gray2);margin-bottom:.75rem;font-style:italic}
+.hero p{font-size:16px;color:var(--gray);line-height:1.8;margin-bottom:2rem;max-width:480px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn-primary{background:var(--green);color:var(--dark);padding:15px 30px;border-radius:var(--radius);font-weight:700;font-size:15px;text-decoration:none;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;font-family:var(--font)}
+.btn-primary:hover{background:#16a34a;transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:var(--white);padding:15px 30px;border-radius:var(--radius);font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.15);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;font-family:var(--font)}
+.btn-secondary:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.04)}
+.hero-social{display:flex;align-items:center;gap:10px}
+.hero-avatars{display:flex}
+.hero-avatar{width:32px;height:32px;border-radius:50%;border:2px solid var(--dark);margin-left:-8px;background:var(--dark3);display:flex;align-items:center;justify-content:center;font-size:13px}
+.hero-avatar:first-child{margin-left:0}
+.hero-social-text{font-size:13px;color:var(--gray)}
+.hero-social-text strong{color:var(--white)}
+
+/* DASHBOARD VISUAL */
+.dash-visual{position:relative}
+.dash-card{background:var(--dark2);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-xl);padding:1.75rem}
+.dash-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem}
+.dash-card-title{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.dash-score{font-size:42px;font-weight:800;color:var(--green);line-height:1;letter-spacing:-0.03em}
+.dash-score small{font-size:14px;font-weight:500;color:var(--gray)}
+.sem-lights-row{display:flex;gap:10px;margin-bottom:1.25rem}
+.sem-circle{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.sc-r{background:rgba(239,68,68,.12);border:2px solid rgba(239,68,68,.4)}
+.sc-y{background:rgba(250,204,21,.12);border:2px solid rgba(250,204,21,.4)}
+.sc-g{background:rgba(34,197,94,.2);border:2px solid var(--green);box-shadow:0 0 20px rgba(34,197,94,.25)}
+.sem-dot{width:14px;height:14px;border-radius:50%}
+.sd-r{background:var(--red);opacity:.5}.sd-y{background:var(--yellow);opacity:.5}.sd-g{background:var(--green)}
+.area-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.area-label{font-size:13px;color:var(--gray2)}
+.area-badge{font-size:11px;font-weight:700;padding:2px 10px;border-radius:8px}
+.badge-g{background:rgba(34,197,94,.15);color:var(--green)}
+.badge-y{background:rgba(250,204,21,.15);color:var(--yellow)}
+.badge-r{background:rgba(239,68,68,.15);color:var(--red)}
+.area-bar{height:5px;background:rgba(255,255,255,.06);border-radius:3px;margin-bottom:10px}
+.area-bar-fill{height:100%;border-radius:3px}
+.chip{position:absolute;background:var(--dark2);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 14px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip-1{top:-14px;right:20px;color:var(--green)}
+.chip-2{bottom:-14px;left:20px;color:var(--yellow)}
+
+/* SECTIONS */
+section{padding:100px 2rem}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
+.section-title{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:1rem;line-height:1.2}
+.section-sub{font-size:16px;color:var(--gray);max-width:520px;line-height:1.75}
+
+/* LIZA */
+.liza-section{background:linear-gradient(135deg,var(--dark2) 0%,var(--dark) 100%);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+.liza-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.liza-avatar-big{width:180px;height:180px;border-radius:50%;background:rgba(34,197,94,.1);border:2px solid rgba(34,197,94,.3);display:flex;align-items:center;justify-content:center;font-size:72px;position:relative;margin:0 auto}
+.liza-pulse{position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(34,197,94,.2);animation:pulse-ring 2s infinite}
+.liza-pulse2{position:absolute;inset:-24px;border-radius:50%;border:1px solid rgba(34,197,94,.1);animation:pulse-ring 2s .5s infinite}
+@keyframes pulse-ring{0%{transform:scale(.95);opacity:1}100%{transform:scale(1.05);opacity:0}}
+.liza-online{position:absolute;bottom:12px;right:12px;background:var(--green);width:20px;height:20px;border-radius:50%;border:3px solid var(--dark2)}
+.liza-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);color:var(--green);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:1rem}
+.liza-features{display:flex;flex-direction:column;gap:12px;margin-top:1.5rem}
+.liza-feat{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:var(--gray2)}
+.liza-feat-icon{width:28px;height:28px;border-radius:8px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+
+/* MODELO DE COBRO — NUEVA SECCIÓN ESTRELLA */
+.modelo-section{background:var(--dark2)}
+.modelo-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:4rem;position:relative}
+.modelo-flow::before{content:'';position:absolute;top:80px;left:calc(33.33% - 12px);right:calc(33.33% - 12px);height:2px;background:linear-gradient(90deg,rgba(239,68,68,.4),rgba(249,115,22,.4),rgba(34,197,94,.4));z-index:0}
+.modelo-step{background:var(--dark);border:1px solid rgba(255,255,255,.07);padding:2rem;position:relative;z-index:1;transition:all .3s}
+.modelo-step:first-child{border-radius:var(--radius-lg) 0 0 var(--radius-lg)}
+.modelo-step:last-child{border-radius:0 var(--radius-lg) var(--radius-lg) 0}
+.modelo-step:hover{background:var(--dark3)}
+.modelo-step-num{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;margin-bottom:1.5rem}
+.ms-num-1{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.3)}
+.ms-num-2{background:rgba(249,115,22,.15);color:var(--orange);border:1px solid rgba(249,115,22,.3)}
+.ms-num-3{background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.3)}
+.modelo-step h3{font-size:18px;font-weight:700;margin-bottom:.5rem;letter-spacing:-0.02em}
+.modelo-step p{font-size:14px;color:var(--gray);line-height:1.75;margin-bottom:1.25rem}
+.modelo-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700}
+.mt-free{background:rgba(239,68,68,.1);color:var(--red)}
+.mt-pay{background:rgba(249,115,22,.1);color:var(--orange)}
+.mt-sub{background:rgba(34,197,94,.1);color:var(--green)}
+.modelo-arrow{position:absolute;top:72px;right:-16px;width:32px;height:32px;border-radius:50%;background:var(--dark2);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:14px;z-index:2}
+
+/* TRAMITES ON-DEMAND */
+.tramites-section{background:var(--dark)}
+.tramites-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:3rem}
+.tramite-card{background:var(--dark2);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius-lg);padding:1.5rem;display:flex;flex-direction:column;gap:.75rem;transition:all .3s;position:relative;overflow:hidden}
+.tramite-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.tramite-card.urgente::before{background:var(--red)}
+.tramite-card.normal::before{background:var(--orange)}
+.tramite-card:hover{border-color:rgba(249,115,22,.3);transform:translateY(-3px)}
+.tramite-icon{font-size:24px}
+.tramite-card h3{font-size:15px;font-weight:700;letter-spacing:-0.01em}
+.tramite-card p{font-size:13px;color:var(--gray);line-height:1.6;flex:1}
+.tramite-price{display:flex;align-items:center;justify-content:space-between;margin-top:.5rem}
+.tramite-price-val{font-size:22px;font-weight:800;color:var(--white);letter-spacing:-0.02em}
+.tramite-price-label{font-size:11px;color:var(--gray);text-align:right;line-height:1.4}
+.tramite-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:.05em}
+.badge-urgente{background:rgba(239,68,68,.1);color:var(--red)}
+.badge-normal{background:rgba(249,115,22,.1);color:var(--orange)}
+.tramite-cta{background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.2);color:var(--orange);padding:9px 16px;border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(249,115,22,.25);font-family:var(--font);transition:all .2s;text-align:center}
+.tramite-cta:hover{background:rgba(249,115,22,.2)}
+
+/* PLANES SUSCRIPCION */
+.planes-section{background:var(--dark2)}
+.planes-intro{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:4rem}
+.planes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.plan-card{background:var(--dark);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-xl);padding:2rem;position:relative;transition:all .3s}
+.plan-card:hover{transform:translateY(-4px)}
+.plan-card.featured{border-color:var(--green);background:rgba(34,197,94,.04)}
+.plan-badge-wrap{position:absolute;top:-13px;left:50%;transform:translateX(-50%)}
+.plan-badge{background:var(--green);color:var(--dark);padding:4px 18px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap}
+.plan-light{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.plan-name{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;display:flex;align-items:center}
+.plan-price{font-size:36px;font-weight:800;letter-spacing:-0.03em;margin-bottom:.25rem}
+.plan-price span{font-size:15px;font-weight:500;color:var(--gray)}
+.plan-desc{font-size:14px;color:var(--gray);margin-bottom:1.5rem;line-height:1.6}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:2rem}
+.plan-features li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--gray2)}
+.plan-features li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;margin-top:1px}
+.plan-features li.no{color:rgba(148,163,184,.4)}
+.plan-features li.no::before{content:'–';color:rgba(148,163,184,.3)}
+.btn-plan{display:block;width:100%;padding:13px;border-radius:var(--radius);font-weight:700;font-size:14px;text-align:center;cursor:pointer;border:none;font-family:var(--font);transition:all .2s;text-decoration:none}
+.btn-plan-outline{background:transparent;border:1px solid rgba(255,255,255,.15);color:var(--white)}
+.btn-plan-outline:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.04)}
+.btn-plan-green{background:var(--green);color:var(--dark)}
+.btn-plan-green:hover{background:#16a34a}
+
+/* COMO FUNCIONA */
+.how-section{background:var(--dark)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:4rem}
+.step{background:var(--dark2);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius-lg);padding:2rem;transition:all .3s}
+.step:hover{border-color:rgba(34,197,94,.2);transform:translateY(-3px)}
+.step-num{font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
+.step-icon{font-size:28px;margin-bottom:1.25rem}
+.step h3{font-size:18px;font-weight:700;margin-bottom:.5rem;letter-spacing:-0.02em}
+.step p{font-size:14px;color:var(--gray);line-height:1.75}
+
+/* CASOS */
+.casos-section{background:var(--dark2)}
+.casos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.caso-card{background:var(--dark);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius-lg);padding:1.75rem;transition:all .3s;position:relative;overflow:hidden}
+.caso-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.caso-card.red::before{background:var(--red)}
+.caso-card.yellow::before{background:var(--yellow)}
+.caso-card.green::before{background:var(--green)}
+.caso-card:hover{transform:translateY(-4px)}
+.caso-top{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem}
+.caso-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.caso-av-r{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2)}
+.caso-av-y{background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.2)}
+.caso-av-g{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2)}
+.caso-info h3{font-size:16px;font-weight:700}
+.caso-role{font-size:13px;color:var(--gray)}
+.caso-quote{font-size:14px;color:var(--gray2);line-height:1.75;margin-bottom:1.25rem;font-style:italic}
+.stars{color:var(--yellow);font-size:12px;letter-spacing:1px}
+.caso-result{display:flex;align-items:center;gap:8px;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.06);font-size:13px;font-weight:600}
+
+/* DIAGNÓSTICO */
+.diag-section{background:var(--dark)}
+.diag-wrap{max-width:680px;margin:0 auto}
+.diag-card{background:var(--dark2);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-xl);overflow:hidden}
+.diag-header{padding:2rem 2.5rem;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between}
+.diag-title{font-size:17px;font-weight:700}
+.diag-prog-wrap{padding:1.5rem 2.5rem 0}
+.diag-prog-bar{height:4px;background:rgba(255,255,255,.08);border-radius:2px;margin-bottom:.75rem;overflow:hidden}
+.diag-prog-fill{height:100%;background:var(--green);border-radius:2px;transition:width .4s ease}
+.diag-body{padding:2rem 2.5rem}
+.diag-question{font-size:19px;font-weight:700;margin-bottom:1.75rem;line-height:1.4;letter-spacing:-0.02em}
+.diag-opts{display:flex;flex-direction:column;gap:10px}
+.diag-opt{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:14px 18px;cursor:pointer;font-size:15px;color:var(--gray2);text-align:left;transition:all .2s;font-family:var(--font)}
+.diag-opt:hover{border-color:rgba(34,197,94,.4);color:var(--white);background:rgba(34,197,94,.05)}
+.diag-opt.sel{border-color:var(--green);background:rgba(34,197,94,.08);color:var(--white)}
+.diag-footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:flex-end}
+.btn-diag{background:var(--green);color:var(--dark);padding:12px 28px;border-radius:var(--radius);font-weight:700;font-size:15px;border:none;cursor:pointer;font-family:var(--font);transition:all .2s}
+.btn-diag:hover{background:#16a34a}
+.btn-diag:disabled{opacity:.3;cursor:default}
+.diag-result{padding:2.5rem;display:none}
+.result-score-text{text-align:center;margin-bottom:1.5rem}
+.result-score-text h2{font-size:24px;font-weight:800;letter-spacing:-0.03em;margin-bottom:.5rem}
+.result-score-text p{font-size:15px;color:var(--gray);max-width:400px;margin:0 auto}
+.result-semaforo{display:flex;gap:16px;justify-content:center;margin:1.5rem 0}
+.result-light{width:52px;height:52px;border-radius:50%;transition:all .5s}
+.result-areas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1.5rem 0}
+.result-area{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.result-area-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.result-area-info h4{font-size:14px;font-weight:600}
+.result-cta{background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.15);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;margin-top:1.5rem}
+.result-cta p{font-size:14px;color:var(--gray2);margin-bottom:1rem}
+.btn-restart{background:none;border:1px solid rgba(255,255,255,.12);color:var(--gray);padding:10px 20px;border-radius:var(--radius);font-size:13px;cursor:pointer;font-family:var(--font);margin-top:.75rem;transition:all .2s}
+.btn-restart:hover{color:var(--white)}
+
+/* AREAS */
+.areas-section{background:var(--dark2)}
+.areas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:3rem}
+.area-card{background:var(--dark);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius-lg);padding:1.5rem;transition:all .3s;position:relative}
+.area-card:hover{border-color:rgba(34,197,94,.25);transform:translateY(-3px)}
+.area-card.popular::after{content:'Más consultado';position:absolute;top:12px;right:12px;background:rgba(34,197,94,.15);color:var(--green);font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:.05em}
+.area-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:1rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.area-card h3{font-size:15px;font-weight:700;margin-bottom:.4rem}
+.area-card p{font-size:13px;color:var(--gray);line-height:1.6}
+.area-status{display:inline-flex;align-items:center;gap:5px;margin-top:.75rem;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.status-g{color:var(--green)}.status-y{color:var(--yellow)}
+
+/* CHAT */
+.chat-section{background:var(--dark)}
+.chat-wrap{max-width:680px;margin:0 auto}
+.chat-window{background:var(--dark2);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-xl);overflow:hidden;margin-top:3rem}
+.chat-header{padding:1.25rem 1.5rem;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:12px}
+.liza-chat-avatar{width:42px;height:42px;border-radius:50%;background:rgba(34,197,94,.15);border:2px solid rgba(34,197,94,.3);display:flex;align-items:center;justify-content:center;font-size:20px;position:relative;flex-shrink:0}
+.liza-chat-online{position:absolute;bottom:-1px;right:-1px;width:12px;height:12px;border-radius:50%;background:var(--green);border:2px solid var(--dark2)}
+.chat-name{font-size:15px;font-weight:700}
+.chat-status{font-size:12px;color:var(--green);display:flex;align-items:center;gap:4px}
+.chat-status::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green)}
+.chat-messages{height:280px;overflow-y:auto;padding:1.5rem;display:flex;flex-direction:column;gap:1rem}
+.chat-messages::-webkit-scrollbar{width:4px}
+.chat-messages::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:2px}
+.msg{max-width:80%;display:flex;flex-direction:column;gap:4px}
+.msg-bot{align-self:flex-start}
+.msg-user{align-self:flex-end}
+.msg-bubble{padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.65}
+.msg-bot .msg-bubble{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);color:var(--gray2);border-radius:4px 16px 16px 16px}
+.msg-user .msg-bubble{background:var(--green);color:var(--dark);font-weight:500;border-radius:16px 16px 4px 16px}
+.msg-time{font-size:11px;color:var(--gray);padding:0 4px}
+.msg-bot .msg-time{align-self:flex-start}
+.msg-user .msg-time{align-self:flex-end}
+.chat-typing{display:none;align-self:flex-start;margin:0 1.5rem}
+.typing-dots{display:flex;gap:4px;padding:12px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);border-radius:4px 16px 16px 16px;width:fit-content}
+.typing-dots span{width:6px;height:6px;border-radius:50%;background:var(--gray);animation:dot-pulse 1.4s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes dot-pulse{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.chat-suggestions{padding:1rem 1.5rem;border-top:1px solid rgba(255,255,255,.05);display:flex;gap:8px;flex-wrap:wrap}
+.chat-sug{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:var(--gray2);padding:7px 14px;border-radius:20px;font-size:13px;cursor:pointer;transition:all .2s;font-family:var(--font)}
+.chat-sug:hover{border-color:rgba(34,197,94,.4);color:var(--white);background:rgba(34,197,94,.06)}
+.chat-input-row{padding:1rem 1.5rem;border-top:1px solid rgba(255,255,255,.05);display:flex;gap:10px}
+.chat-input{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:12px 16px;color:var(--white);font-size:14px;font-family:var(--font);outline:none;transition:border-color .2s}
+.chat-input:focus{border-color:rgba(34,197,94,.4)}
+.chat-input::placeholder{color:var(--gray)}
+.btn-send{background:var(--green);border:none;border-radius:var(--radius);padding:12px 18px;cursor:pointer;color:var(--dark);font-size:18px;font-weight:700;transition:all .2s;font-family:var(--font)}
+.btn-send:hover{background:#16a34a}
+
+/* FAQ */
+.faq-section{background:var(--dark2)}
+.faq-wrap{max-width:720px;margin:3rem auto 0}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.07)}
+.faq-q{padding:1.25rem 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:1rem}
+.faq-q h3{font-size:16px;font-weight:600}
+.faq-icon{width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;color:var(--gray);transition:all .3s}
+.faq-item.open .faq-icon{transform:rotate(45deg);border-color:var(--green);color:var(--green)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-item.open .faq-a{max-height:200px}
+.faq-a p{font-size:15px;color:var(--gray);line-height:1.75;padding-bottom:1.25rem}
+
+/* CTA FINAL */
+.cta-section{padding:100px 2rem;background:linear-gradient(135deg,rgba(34,197,94,.08) 0%,var(--dark2) 50%,rgba(34,197,94,.04) 100%);border-top:1px solid rgba(34,197,94,.1);text-align:center}
+.cta-inner{max-width:600px;margin:0 auto}
+.cta-inner h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-0.04em;margin-bottom:1rem;line-height:1.15}
+.cta-inner h2 em{font-style:normal;color:var(--green)}
+.cta-inner p{font-size:17px;color:var(--gray);margin:0 0 2.5rem;line-height:1.75}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{padding:3rem 2rem;border-top:1px solid rgba(255,255,255,.06);background:var(--dark)}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:13px;color:var(--gray)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:13px;color:var(--gray);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--white)}
+
+/* LOADING */
+.loading-overlay{position:fixed;inset:0;background:rgba(11,17,32,.97);z-index:200;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.loading-overlay.show{opacity:1;pointer-events:all}
+.loading-lights{display:flex;flex-direction:column;gap:8px}
+.ll{width:18px;height:18px;border-radius:50%;animation:pulse-l 1.5s infinite}
+.ll-r{background:var(--red);animation-delay:0s}
+.ll-y{background:var(--yellow);animation-delay:.5s}
+.ll-g{background:var(--green);animation-delay:1s}
+@keyframes pulse-l{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+.loading-text{font-size:15px;color:var(--gray)}
+
+@media(max-width:900px){
+  .hero-inner,.liza-inner,.planes-intro{grid-template-columns:1fr;gap:3rem}
+  .dash-visual{display:none}
+  .steps,.casos-grid,.planes-grid,.modelo-flow{grid-template-columns:1fr}
+  .modelo-flow::before{display:none}
+  .modelo-step:first-child,.modelo-step:last-child{border-radius:var(--radius-lg)}
+  nav .nav-links{display:none}
+}
+@media(max-width:600px){
+  section{padding:70px 1.25rem}
+  .hero{padding:100px 1.25rem 60px}
+  .result-areas{grid-template-columns:1fr}
+  .diag-body,.diag-header,.diag-prog-wrap,.diag-footer{padding-left:1.25rem;padding-right:1.25rem}
+}
+</style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loading">
+  <div class="loading-lights">
+    <div class="ll ll-r"></div><div class="ll ll-y"></div><div class="ll ll-g"></div>
+  </div>
+  <p class="loading-text" id="loading-text">Analizando tu negocio...</p>
+</div>
+
+<div class="social-proof" id="sp-banner">
+  <div class="sp-dot"></div>
+  <span class="sp-text"><strong>847 negocios</strong> ya conocen su estado legal</span>
+  <button class="sp-close" onclick="document.getElementById('sp-banner').style.display='none'">×</button>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-lights"><div class="nav-light nl-r"></div><div class="nav-light nl-y"></div><div class="nav-light nl-g"></div></div>
+      <span class="nav-brand">Legaliza<em>IA</em></span>
+    </a>
+    <div class="nav-links">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#tramites">Trámites</a>
+      <a href="#planes">Planes</a>
+      <a href="#chat">Hablar con Liza</a>
+      <a href="#diagnostico" class="nav-cta">Diagnóstico gratis</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">IA Legal para Chile 🇨🇱</div>
+      <p class="hero-pain">¿Cuánto te costaría que te fiscalizaran mañana?</p>
+      <h1>Conoce el estado legal de tu negocio <em>en 5 minutos.</em></h1>
+      <p>LegalizaIA detecta tus riesgos legales, resuelve tus trámites urgentes y te previene de multas — en lenguaje simple, sin abogados caros, sin burocracia.</p>
+      <div class="hero-btns">
+        <a href="#diagnostico" class="btn-primary">🚦 Diagnóstico gratuito</a>
+        <a href="#tramites" class="btn-secondary">⚡ Resolver un trámite</a>
+      </div>
+      <div class="hero-social">
+        <div class="hero-avatars">
+          <div class="hero-avatar">💅</div><div class="hero-avatar">🚚</div><div class="hero-avatar">☕</div><div class="hero-avatar">🛍️</div><div class="hero-avatar">+</div>
+        </div>
+        <span class="hero-social-text"><strong>+847 emprendedores</strong> ya operan con respaldo legal</span>
+      </div>
+    </div>
+    <div class="dash-visual">
+      <div class="chip chip-1">🟢 Tributario al día</div>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <span class="dash-card-title">Estado legal · Tu negocio</span>
+          <div class="dash-score">78<small> /100</small></div>
+        </div>
+        <div class="sem-lights-row">
+          <div class="sem-circle sc-r"><div class="sem-dot sd-r"></div></div>
+          <div class="sem-circle sc-y"><div class="sem-dot sd-y"></div></div>
+          <div class="sem-circle sc-g"><div class="sem-dot sd-g"></div></div>
+        </div>
+        <div class="area-row"><span class="area-label">Tributario</span><span class="area-badge badge-g">Verde</span></div>
+        <div class="area-bar"><div class="area-bar-fill" style="width:90%;background:var(--green)"></div></div>
+        <div class="area-row"><span class="area-label">Laboral</span><span class="area-badge badge-y">Revisar</span></div>
+        <div class="area-bar"><div class="area-bar-fill" style="width:55%;background:var(--yellow)"></div></div>
+        <div class="area-row"><span class="area-label">Municipal</span><span class="area-badge badge-g">Verde</span></div>
+        <div class="area-bar"><div class="area-bar-fill" style="width:85%;background:var(--green)"></div></div>
+        <div class="area-row"><span class="area-label">Datos personales</span><span class="area-badge badge-r">Urgente</span></div>
+        <div class="area-bar"><div class="area-bar-fill" style="width:25%;background:var(--red)"></div></div>
+      </div>
+      <div class="chip chip-2">⚠️ 2 puntos por resolver</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELO DE COBRO -->
+<section id="como-funciona" class="modelo-section">
+  <div class="section-inner">
+    <div class="section-tag">Cómo funciona</div>
+    <h2 class="section-title">Diseñado para la realidad de las PYMEs</h2>
+    <p class="section-sub">Sabemos que no quieres pagar una suscripción si no tienes un problema. Por eso creamos un modelo que se adapta a ti.</p>
+    <div class="modelo-flow">
+      <div class="modelo-step" style="border-right:none">
+        <div class="modelo-arrow">→</div>
+        <div class="modelo-step-num ms-num-1">1</div>
+        <div class="modelo-tag mt-free">Gratis siempre</div>
+        <h3 style="margin-top:.75rem">Diagnóstico Legal</h3>
+        <p>Ingresa tu RUT y describe tu situación. Liza analiza tu negocio en 7 áreas y te dice exactamente qué infracciones tienes, a qué multas te expones y qué documentos necesitas.</p>
+        <a href="#diagnostico" class="btn-primary" style="font-size:13px;padding:10px 20px;display:inline-flex">Hacer diagnóstico →</a>
+      </div>
+      <div class="modelo-step" style="border-right:none;border-left:none">
+        <div class="modelo-arrow">→</div>
+        <div class="modelo-step-num ms-num-2">2</div>
+        <div class="modelo-tag mt-pay">Pago por trámite</div>
+        <h3 style="margin-top:.75rem">Resuelve lo Urgente</h3>
+        <p>¿Tienes una multa, una carta de la DT o necesitas un contrato urgente? Pagas solo por lo que necesitas. Precio fijo, sin sorpresas. Los abogados de Liza lo gestionan por ti.</p>
+        <a href="#tramites" class="btn-secondary" style="font-size:13px;padding:10px 20px;display:inline-flex;border-color:rgba(249,115,22,.4);color:#F97316">Ver trámites →</a>
+      </div>
+      <div class="modelo-step">
+        <div class="modelo-step-num ms-num-3">3</div>
+        <div class="modelo-tag mt-sub">Suscripción mensual</div>
+        <h3 style="margin-top:.75rem">Prevención Continua</h3>
+        <p>Una vez resuelto el problema urgente, te ofrecemos un plan de prevención mensual. Revisiones automáticas, alertas de vencimientos y 1 consulta con abogado al mes.</p>
+        <a href="#planes" class="btn-secondary" style="font-size:13px;padding:10px 20px;display:inline-flex;border-color:rgba(34,197,94,.4);color:var(--green)">Ver planes →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRÁMITES MVP -->
+<section id="tramites" class="tramites-section">
+  <div class="section-inner">
+    <div class="section-tag">Pago por trámite</div>
+    <h2 class="section-title">Los 3 problemas más comunes.<br>Gestionados en 48 horas.</h2>
+    <p class="section-sub">Precio fijo, sin sorpresas. Liza analiza tu caso y un abogado real lo gestiona por ti.</p>
+
+    <!-- STATS BAR -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);border-radius:var(--radius-lg);overflow:hidden;margin:2.5rem 0">
+      <div style="background:var(--dark2);padding:1.25rem;text-align:center">
+        <div style="font-size:26px;font-weight:800;color:var(--red);letter-spacing:-0.03em">42%</div>
+        <div style="font-size:12px;color:var(--gray);margin-top:4px">de las MiPymes sin inicio de actividades en el SII</div>
+      </div>
+      <div style="background:var(--dark2);padding:1.25rem;text-align:center">
+        <div style="font-size:26px;font-weight:800;color:var(--orange);letter-spacing:-0.03em">25%</div>
+        <div style="font-size:12px;color:var(--gray);margin-top:4px">con deuda tributaria activa ante la TGR</div>
+      </div>
+      <div style="background:var(--dark2);padding:1.25rem;text-align:center">
+        <div style="font-size:26px;font-weight:800;color:var(--yellow);letter-spacing:-0.03em">54%</div>
+        <div style="font-size:12px;color:var(--gray);margin-top:4px">de microemprendedores operan 100% informal</div>
+      </div>
+    </div>
+
+    <!-- MVP CARDS -->
+    <div style="display:flex;flex-direction:column;gap:1.5rem">
+
+      <!-- TRÁMITE 1: TGR -->
+      <div class="mvp-card" id="mvp-tgr">
+        <div class="mvp-card-header" onclick="toggleMvp('tgr')">
+          <div style="display:flex;align-items:center;gap:1rem">
+            <div class="mvp-icon" style="background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.3)">🏛️</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+                <span class="tramite-badge badge-urgente">Más solicitado</span>
+                <span style="font-size:11px;color:var(--gray)">Trámite 1</span>
+              </div>
+              <h3 style="font-size:18px;font-weight:700;letter-spacing:-0.02em">Convenio de pago con Tesorería (TGR)</h3>
+              <p style="font-size:13px;color:var(--gray);margin-top:2px">Debes impuestos atrasados. Calculamos tu condonación máxima y la solicitud queda presentada ante la TGR en 48 horas hábiles.</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1.5rem;flex-shrink:0">
+            <div style="text-align:right">
+              <div style="font-size:24px;font-weight:800;color:var(--white)">$49.000</div>
+              <div style="font-size:11px;color:var(--gray)">precio fijo</div>
+            </div>
+            <div class="mvp-toggle" id="toggle-tgr">▼</div>
+          </div>
+        </div>
+        <div class="mvp-flow" id="flow-tgr" style="display:none">
+          <div class="mvp-flow-inner">
+            <div class="mvp-steps-header">
+              <div class="mvp-step-dot active" id="tgr-d1">1</div>
+              <div class="mvp-step-line"></div>
+              <div class="mvp-step-dot" id="tgr-d2">2</div>
+              <div class="mvp-step-line"></div>
+              <div class="mvp-step-dot" id="tgr-d3">3</div>
+              <div class="mvp-step-line"></div>
+              <div class="mvp-step-dot" id="tgr-d4">✓</div>
+            </div>
+
+            <!-- PASO 1 TGR -->
+            <div id="tgr-s1">
+              <p class="mvp-q">¿Cuánto debes aproximadamente al SII o a la TGR?</p>
+              <div style="display:flex;flex-direction:column;gap:8px" id="tgr-opts1">
+                <button class="mvp-opt" onclick="tgrSel(this,'menos500')">Menos de $500.000</button>
+                <button class="mvp-opt" onclick="tgrSel(this,'500-2m')">Entre $500.000 y $2.000.000</button>
+                <button class="mvp-opt" onclick="tgrSel(this,'mas2m')">Más de $2.000.000</button>
+                <button class="mvp-opt" onclick="tgrSel(this,'nosé')">No sé exactamente cuánto debo</button>
+              </div>
+            </div>
+
+            <!-- PASO 2 TGR -->
+            <div id="tgr-s2" style="display:none">
+              <p class="mvp-q">¿Cuánto tiempo llevas con esa deuda?</p>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <button class="mvp-opt" onclick="tgrS2(this,'menos6')">Menos de 6 meses</button>
+                <button class="mvp-opt" onclick="tgrS2(this,'6-24')">Entre 6 meses y 2 años</button>
+                <button class="mvp-opt" onclick="tgrS2(this,'mas2')">Más de 2 años</button>
+              </div>
+            </div>
+
+            <!-- PASO 3 TGR -->
+            <div id="tgr-s3" style="display:none">
+              <p class="mvp-q">¿Has recibido alguna notificación o embargo de la TGR?</p>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <button class="mvp-opt" onclick="tgrS3(this,'no')">No, aún no</button>
+                <button class="mvp-opt" onclick="tgrS3(this,'notif')">Sí, recibí una carta o notificación</button>
+                <button class="mvp-opt" onclick="tgrS3(this,'embargo')">Sí, ya hay una orden de embargo</button>
+              </div>
+            </div>
+
+            <!-- PASO 4 TGR: Datos de contacto -->
+            <div id="tgr-s4" style="display:none">
+              <div class="mvp-result-box" id="tgr-result-box"></div>
+              <p class="mvp-q" style="margin-top:1.25rem">Déjanos tus datos y un abogado te contacta en el día hábil siguiente para coordinar</p>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <input class="mvp-input" type="text" id="tgr-nombre" placeholder="Tu nombre">
+                <input class="mvp-input" type="tel" id="tgr-rut" placeholder="RUT de tu empresa (ej: 76.123.456-7)">
+                <input class="mvp-input" type="tel" id="tgr-fono" placeholder="WhatsApp o teléfono">
+                <button class="btn-primary" style="width:100%;justify-content:center" onclick="submitTramite('tgr','Convenio TGR')">Solicitar por $49.000 →</button>
+                <p style="font-size:12px;color:var(--gray);text-align:center">Solo pagas al confirmar. Sin cobros ocultos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRÁMITE 2: MULTA DT -->
+      <div class="mvp-card" id="mvp-dt">
+        <div class="mvp-card-header" onclick="toggleMvp('dt')">
+          <div style="display:flex;align-items:center;gap:1rem">
+            <div class="mvp-icon" style="background:rgba(249,115,22,.12);border-color:rgba(249,115,22,.3)">⚖️</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+                <span class="tramite-badge" style="background:rgba(249,115,22,.1);color:var(--orange)">Urgente</span>
+                <span style="font-size:11px;color:var(--gray)">Trámite 2</span>
+              </div>
+              <h3 style="font-size:18px;font-weight:700;letter-spacing:-0.02em">Defensa ante multa Dirección del Trabajo</h3>
+              <p style="font-size:13px;color:var(--gray);margin-top:2px">Liza extrae los artículos infringidos y pre-redacta tu defensa. El abogado la presenta antes del vencimiento de tu plazo legal.</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1.5rem;flex-shrink:0">
+            <div style="text-align:right">
+              <div style="font-size:24px;font-weight:800;color:var(--white)">$79.000</div>
+              <div style="font-size:11px;color:var(--gray)">precio fijo</div>
+            </div>
+            <div class="mvp-toggle" id="toggle-dt">▼</div>
+          </div>
+        </div>
+        <div class="mvp-flow" id="flow-dt" style="display:none">
+          <div class="mvp-flow-inner">
+            <div class="mvp-steps-header">
+              <div class="mvp-step-dot active" id="dt-d1">1</div>
+              <div class="mvp-step-line"></div>
+              <div class="mvp-step-dot" id="dt-d2">2</div>
+              <div class="mvp-step-line"></div>
+              <div class="mvp-step-dot" id="dt-d3">3</div>
+              <div class="mvp-step-line"></div>
+              <div class="mvp-step-dot" id="dt-d4">✓</div>
+            </div>
+
+            <!-- PASO 1 DT -->
+            <div id="dt-s1">
+              <p class="mvp-q">¿Por qué motivo fue la multa de la DT?</p>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <button class="mvp-opt" onclick="dtSel(this,'contrato')">Trabajador sin contrato firmado</button>
+                <button class="mvp-opt" onclick="dtSel(this,'cotiz')">Cotizaciones previsionales impagas</button>
+                <button class="mvp-opt" onclick="dtSel(this,'asist')">No registro de asistencia o jornada</button>
+                <button class="mvp-opt" onclick="dtSel(this,'otro')">Otro motivo / no sé exactamente</button>
+              </div>
+            </div>
+
+            <!-- PASO 2 DT -->
+            <div id="dt-s2" style="display:none">
+              <p class="mvp-q">¿Cuándo vence el plazo para responder?</p>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <button class="mvp-opt" onclick="dtS2(this,'hoy')">Hoy o mañana — es URGENTE</button>
+                <button class="mvp-opt" onclick="dtS2(this,'semana')">Esta semana (2 a 5 días)</button>
+                <button class="mvp-opt" onclick="dtS2(this,'mas')">Más de 5 días o no sé la fecha</button>
+              </div>
+            </div>
+
+            <!-- PASO 3 DT: Subir notificación -->
+            <div id="dt-s3" style="display:none">
+              <p class="mvp-q">Sube una foto o PDF de la notificación de la multa</p>
+              <div class="mvp-upload-zone" id="dt-upload-zone" onclick="document.getElementById('dt-file').click()">
+                <div style="font-size:32px;margin-bottom:.75rem">📎</div>
+                <p style="font-size:14px;font-weight:600;color:var(--gray2);margin-bottom:4px">Arrastra tu archivo aquí</p>
+                <p style="font-size:12px;color:var(--gray)">o haz clic para seleccionar · JPG, PNG o PDF</p>
+                <input type="file" id="dt-file" style="display:none" accept=".pdf,.jpg,.jpeg,.png" onchange="dtFileSelected(this)">
+              </div>
+              <p style="font-size:12px;color:var(--gray);text-align:center;margin-top:.75rem">¿No tienes el archivo a mano? Puedes enviárnoslo después por WhatsApp.</p>
+              <button class="btn-secondary" style="width:100%;justify-content:center;margin-top:.75rem" onclick="dtSkipFile()">Continuar sin archivo →</button>
+            </div>
+
+            <!-- PASO 4 DT: Datos -->
+            <div id="dt-s4" style="display:none">
+              <div class="mvp-result-box" id="dt-result-box"></div>
+              <p class="mvp-q" style="margin-top:1.25rem">¿A dónde te contactamos?</p>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <input class="mvp-input" type="text" id="dt-nombre" placeholder="Tu nombre">
+                <input class="mvp-input" type="tel" id="dt-rut" placeholder="RUT de tu empresa">
+                <input class="mvp-input" type="tel" id="dt-fono" placeholder="WhatsApp o teléfono">
+                <button class="btn-primary" style="width:100%;justify-content:center" onclick="submitTramite('dt','Defensa Multa DT')">Solicitar defensa por $79.000 →</button>
+                <p style="font-size:12px;color:var(--gray);text-align:center">El abogado te contacta el día hábil siguiente para revisar tu caso.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRÁMITE 3: CONSTITUCIÓN EXPRESS -->
+      <div class="mvp-card" id="mvp-const">
+        <div class="mvp-card-header" onclick="toggleMvp('const')">
+          <div style="display:flex;align-items:center;gap:1rem">
+            <div class="mvp-icon" style="background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3)">🏢</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+                <span class="tramite-badge" style="background:rgba(34,197,94,.1);color:var(--green)">Para informales</span>
+                <span style="font-size:11px;color:var(--gray)">Trámite 3</span>
+              </div>
+              <h3 style="font-size:18px;font-weight:700;letter-spacing:-0.02em">Constitución e Inicio de Actividades Express</h3>
+              <p style="font-size:13px;color:var(--gray);margin-top:2px">Para el 54% informal. Liza genera tus estatutos y el abogado inicia el proceso en 48 hrs. Empresa constituida en 5 a 10 días hábiles.</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1.5rem;flex-shrink:0">
+            <div style="text-align:right">
+              <div style="font-size:24px;font-weight:800;color:var(--white)">$89.000</div>
+              <div style="font-size:11px;color:var(--gray)">precio fijo</div>
+            </div>
+            <div class="mvp-toggle" id="toggle-const">▼</div>
+          </div>
+        </div>
+        <div class="mvp-flow" id="flow-const" style="display:none">
+          <div class="mvp-flow-inner">
+            <div class="mvp-steps-header">
+              <div class="mvp-step-dot active" id="const-d1">1</div>
+              <div class="mvp-step-line"></div>
+              <div class="mvp-step-dot" id="const-d2">2</div>
+              <div class="mvp-step-line"></div>
+              <div class="mvp-step-dot" id="const-d3">3</div>
+              <div class="mvp-step-line"></div>
+              <div class="mvp-step-dot" id="const-d4">✓</div>
+            </div>
+
+            <!-- PASO 1 CONST -->
+            <div id="const-s1">
+              <p class="mvp-q">¿A qué se dedica tu negocio?</p>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <button class="mvp-opt" onclick="constSel(this,'comercio')">Venta de productos (comercio)</button>
+                <button class="mvp-opt" onclick="constSel(this,'servicios')">Prestación de servicios</button>
+                <button class="mvp-opt" onclick="constSel(this,'gastronomia')">Gastronomía / alimentación</button>
+                <button class="mvp-opt" onclick="constSel(this,'otro')">Otro rubro</button>
+              </div>
+            </div>
+
+            <!-- PASO 2 CONST -->
+            <div id="const-s2" style="display:none">
+              <p class="mvp-q">¿Tendrás socios en la empresa?</p>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <button class="mvp-opt" onclick="constS2(this,'solo')">No, voy solo — empresa unipersonal</button>
+                <button class="mvp-opt" onclick="constS2(this,'socios')">Sí, tendré 1 o más socios</button>
+                <button class="mvp-opt" onclick="constS2(this,'familia')">Es una empresa familiar</button>
+              </div>
+            </div>
+
+            <!-- PASO 3 CONST: Resultado de Liza -->
+            <div id="const-s3" style="display:none">
+              <div class="mvp-liza-analysis" id="const-analysis"></div>
+              <p class="mvp-q" style="margin-top:1.25rem">¿Dónde te contactamos para iniciar el proceso?</p>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <input class="mvp-input" type="text" id="const-nombre" placeholder="Tu nombre completo">
+                <input class="mvp-input" type="text" id="const-rut" placeholder="Tu RUT personal">
+                <input class="mvp-input" type="tel" id="const-fono" placeholder="WhatsApp o teléfono">
+                <button class="btn-primary" style="width:100%;justify-content:center" onclick="submitTramite('const','Constitución Express')">Formalizar mi empresa por $89.000 →</button>
+                <p style="font-size:12px;color:var(--gray);text-align:center">Proceso iniciado en 48 hrs hábiles. Empresa constituida en 5 a 10 días hábiles.</p>
+              </div>
+            </div>
+
+            <!-- PASO 4 CONST: Confirmación -->
+            <div id="const-s4" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- OTROS TRAMITES -->
+    <div style="margin-top:2rem;padding:1.25rem 1.5rem;background:var(--dark2);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <div>
+        <p style="font-size:14px;font-weight:600;margin-bottom:2px">¿Necesitas otro trámite?</p>
+        <p style="font-size:13px;color:var(--gray)">Contratos laborales, patente municipal, respuesta SERNAC y más — desde $29.000</p>
+      </div>
+      <a href="#chat" class="btn-secondary" style="font-size:13px;padding:10px 20px">Preguntarle a Liza →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.mvp-card{background:var(--dark2);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-xl);overflow:hidden;transition:border-color .3s}
+.mvp-card:hover{border-color:rgba(255,255,255,.15)}
+.mvp-card-header{padding:1.75rem 2rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:1rem}
+.mvp-card-header:hover{background:rgba(255,255,255,.02)}
+.mvp-icon{width:52px;height:52px;border-radius:var(--radius);border:1px solid;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.mvp-toggle{font-size:12px;color:var(--gray);transition:transform .3s;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center}
+.mvp-toggle.open{transform:rotate(180deg);border-color:var(--green);color:var(--green)}
+.mvp-flow{border-top:1px solid rgba(255,255,255,.06)}
+.mvp-flow-inner{padding:1.75rem 2rem}
+.mvp-steps-header{display:flex;align-items:center;margin-bottom:2rem}
+.mvp-step-dot{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--gray);flex-shrink:0;transition:all .3s}
+.mvp-step-dot.active{background:var(--green);border-color:var(--green);color:var(--dark)}
+.mvp-step-dot.done{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.4);color:var(--green)}
+.mvp-step-line{flex:1;height:1px;background:rgba(255,255,255,.08);margin:0 8px}
+.mvp-q{font-size:17px;font-weight:700;margin-bottom:1.25rem;letter-spacing:-0.02em;line-height:1.4}
+.mvp-opt{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:13px 18px;cursor:pointer;font-size:14px;color:var(--gray2);text-align:left;transition:all .2s;font-family:var(--font);width:100%}
+.mvp-opt:hover{border-color:rgba(34,197,94,.4);color:var(--white);background:rgba(34,197,94,.05)}
+.mvp-opt.sel{border-color:var(--green);background:rgba(34,197,94,.08);color:var(--white)}
+.mvp-input{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:12px 16px;color:var(--white);font-size:14px;font-family:var(--font);outline:none;width:100%;transition:border-color .2s}
+.mvp-input:focus{border-color:rgba(34,197,94,.4)}
+.mvp-input::placeholder{color:var(--gray)}
+.mvp-upload-zone{border:2px dashed rgba(255,255,255,.15);border-radius:var(--radius-lg);padding:2rem;text-align:center;cursor:pointer;transition:all .2s}
+.mvp-upload-zone:hover{border-color:rgba(249,115,22,.4);background:rgba(249,115,22,.04)}
+.mvp-result-box{background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.2);border-radius:var(--radius-lg);padding:1.25rem;font-size:14px;line-height:1.75;color:var(--gray2)}
+.mvp-result-box strong{color:var(--green)}
+.mvp-liza-analysis{background:var(--dark);border:1px solid rgba(34,197,94,.2);border-radius:var(--radius-lg);padding:1.25rem}
+.mvp-liza-header{display:flex;align-items:center;gap:10px;margin-bottom:.75rem;padding-bottom:.75rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.mvp-liza-avatar{width:32px;height:32px;border-radius:50%;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);display:flex;align-items:center;justify-content:center;font-size:14px}
+.mvp-liza-name{font-size:13px;font-weight:600;color:var(--green)}
+.mvp-confirm{text-align:center;padding:2rem 1rem}
+.mvp-confirm-icon{font-size:48px;margin-bottom:1rem}
+.mvp-confirm h3{font-size:20px;font-weight:800;letter-spacing:-0.02em;margin-bottom:.5rem}
+.mvp-confirm p{font-size:14px;color:var(--gray);line-height:1.75}
+</style>
+
+<!-- PLANES SUSCRIPCIÓN -->
+<section id="planes" class="planes-section">
+  <div class="section-inner">
+    <div class="planes-intro">
+      <div>
+        <div class="section-tag">Suscripción mensual</div>
+        <h2 class="section-title">Prevención legal todos los meses</h2>
+        <p style="color:var(--gray);font-size:16px;line-height:1.8;margin-top:.5rem">Una vez que resolviste lo urgente, mantente protegido. Revisiones automáticas, alertas y tu abogado de cabecera — por menos de lo que cuesta un café diario.</p>
+      </div>
+      <div style="background:var(--dark);border:1px solid rgba(34,197,94,.2);border-radius:var(--radius-lg);padding:1.5rem">
+        <p style="font-size:13px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem">¿Por qué suscribirse?</p>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;gap:10px;font-size:14px;color:var(--gray2)"><span style="color:var(--green);font-size:16px">✓</span>El SII actualiza normas constantemente — Liza te avisa antes que tú</div>
+          <div style="display:flex;gap:10px;font-size:14px;color:var(--gray2)"><span style="color:var(--green);font-size:16px">✓</span>Un contrato desactualizado puede costarte 60 UTM de multa</div>
+          <div style="display:flex;gap:10px;font-size:14px;color:var(--gray2)"><span style="color:var(--green);font-size:16px">✓</span>Prevenir cuesta 10x menos que resolver</div>
+          <div style="display:flex;gap:10px;font-size:14px;color:var(--gray2)"><span style="color:var(--green);font-size:16px">✓</span>Cancelas cuando quieras, sin permanencia</div>
+        </div>
+      </div>
+    </div>
+    <div class="planes-grid">
+      <div class="plan-card">
+        <div class="plan-name"><span class="plan-light" style="background:var(--red)"></span>Plan Diagnóstico</div>
+        <div class="plan-price">$0 <span>/ siempre</span></div>
+        <p class="plan-desc">Para saber en qué pie legal estás hoy, sin costo.</p>
+        <ul class="plan-features">
+          <li>Diagnóstico legal con IA</li>
+          <li>Semáforo de cumplimiento</li>
+          <li>Guía de primeros pasos</li>
+          <li>Acceso a trámites on-demand</li>
+          <li class="no">Alertas de vencimientos</li>
+          <li class="no">Revisión mensual automática</li>
+          <li class="no">Consulta mensual con abogado</li>
+        </ul>
+        <a href="#diagnostico" class="btn-plan btn-plan-outline">Comenzar gratis</a>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-badge-wrap"><div class="plan-badge">Más popular</div></div>
+        <div class="plan-name"><span class="plan-light" style="background:var(--yellow)"></span>Plan Escudo</div>
+        <div class="plan-price">$29.990 <span>/ mes</span></div>
+        <p class="plan-desc">Prevención activa. Menos que un contador mensual.</p>
+        <ul class="plan-features">
+          <li>Todo el Plan Diagnóstico</li>
+          <li>Alertas de vencimientos (SII, DT, municipio)</li>
+          <li>Revisión mensual automática</li>
+          <li>Clonador de contratos laborales con IA</li>
+          <li>Plantillas legales editables</li>
+          <li>Chat ilimitado con Liza</li>
+          <li class="no">Consulta mensual con abogado</li>
+        </ul>
+        <a href="#" class="btn-plan btn-plan-green">Activar Plan Escudo</a>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name"><span class="plan-light" style="background:var(--green)"></span>Plan Blindado</div>
+        <div class="plan-price">$79.990 <span>/ mes</span></div>
+        <p class="plan-desc">Tu equipo legal externo. Menos que una sola consulta con abogado.</p>
+        <ul class="plan-features">
+          <li>Todo el Plan Escudo</li>
+          <li>1 consulta mensual con abogado real</li>
+          <li>Abogado asignado a tu negocio</li>
+          <li>Gestión ante SII, DT y municipio</li>
+          <li>Revisión de contratos sin límite</li>
+          <li>Historial legal completo</li>
+          <li>Respuesta garantizada en 24 hrs hábiles</li>
+        </ul>
+        <a href="#chat" class="btn-plan btn-plan-outline">Hablar con Liza</a>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:13px;color:var(--gray);margin-top:2rem">Los trámites on-demand están disponibles para todos los planes, incluido el gratuito.</p>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section id="diagnostico" class="diag-section">
+  <div class="section-inner" style="text-align:center;margin-bottom:3rem">
+    <div class="section-tag">Diagnóstico gratuito</div>
+    <h2 class="section-title">¿Estás en rojo, amarillo o verde?</h2>
+    <p style="color:var(--gray);font-size:16px;margin-top:1rem">Responde 8 preguntas y descúbrelo. Sin registro, sin tarjeta.</p>
+  </div>
+  <div class="diag-wrap">
+    <div class="diag-card">
+      <div id="diag-quiz-area">
+        <div class="diag-header">
+          <span class="diag-title">🚦 Diagnóstico Legal con Liza</span>
+          <span style="font-size:13px;color:var(--gray)" id="diag-step-label">Pregunta 1 de 8</span>
+        </div>
+        <div class="diag-prog-wrap">
+          <div class="diag-prog-bar"><div class="diag-prog-fill" id="diag-prog" style="width:12.5%"></div></div>
+        </div>
+        <div class="diag-body">
+          <p class="diag-question" id="diag-q"></p>
+          <div class="diag-opts" id="diag-opts"></div>
+        </div>
+        <div class="diag-footer">
+          <button class="btn-diag" id="btn-diag-next" disabled onclick="diagNext()">Siguiente →</button>
+        </div>
+      </div>
+      <div class="diag-result" id="diag-result">
+        <div class="result-score-text">
+          <h2 id="res-title"></h2>
+          <p id="res-sub"></p>
+        </div>
+        <div class="result-semaforo" id="res-semaforo"></div>
+        <div class="result-areas" id="res-areas"></div>
+        <div class="result-cta">
+          <p id="res-cta-p"></p>
+          <a href="#tramites" class="btn-primary" style="display:inline-flex;margin:0 auto" id="res-cta-btn"></a><br>
+          <button class="btn-restart" onclick="diagRestart()">Reiniciar diagnóstico</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÁREAS -->
+<section id="areas" class="areas-section">
+  <div class="section-inner">
+    <div class="section-tag">Cobertura</div>
+    <h2 class="section-title">7 áreas legales cubiertas</h2>
+    <p class="section-sub">Todo lo que necesitas para operar legalmente en Chile.</p>
+    <div class="areas-grid">
+      <div class="area-card popular"><div class="area-icon">💼</div><h3>Laboral</h3><p>Contratos, finiquitos, cotizaciones y reglamento interno.</p><div class="area-status status-g">⬤ Disponible</div></div>
+      <div class="area-card popular"><div class="area-icon">🧾</div><h3>Tributario</h3><p>Inicio de actividades, IVA, renta anual y boletas.</p><div class="area-status status-g">⬤ Disponible</div></div>
+      <div class="area-card"><div class="area-icon">🏛️</div><h3>Municipal</h3><p>Patentes comerciales y permisos de operación.</p><div class="area-status status-g">⬤ Disponible</div></div>
+      <div class="area-card"><div class="area-icon">🛡️</div><h3>Consumidor</h3><p>Ley del Consumidor, garantías y reclamos SERNAC.</p><div class="area-status status-g">⬤ Disponible</div></div>
+      <div class="area-card"><div class="area-icon">🔒</div><h3>Datos Personales</h3><p>Privacidad, cookies y Ley 19.628.</p><div class="area-status status-y">⬤ En desarrollo</div></div>
+      <div class="area-card"><div class="area-icon">💡</div><h3>Prop. Intelectual</h3><p>Registro de marcas y derechos de autor.</p><div class="area-status status-y">⬤ En desarrollo</div></div>
+      <div class="area-card"><div class="area-icon">🏢</div><h3>Societario</h3><p>Constitución, modificaciones y poderes.</p><div class="area-status status-y">⬤ En desarrollo</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASOS -->
+<section id="casos" class="casos-section">
+  <div class="section-inner">
+    <div class="section-tag">Opiniones de clientes</div>
+    <h2 class="section-title">Para negocios como el tuyo</h2>
+    <p class="section-sub">Más de 847 emprendedores ya operan con respaldo legal en Chile.</p>
+    <div class="casos-grid" style="margin-top:2.5rem">
+      <div class="caso-card red">
+        <div class="caso-top"><div class="caso-avatar caso-av-r">💅</div><div class="caso-info"><h3>Camila R.</h3><div class="caso-role">Estilista a domicilio · Providencia</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p class="caso-quote" style="margin-top:.75rem">Cobraba por WhatsApp sin saber que debía pagar impuestos. Liza detectó el problema y me ayudó a regularizarme con el SII por $39.000. Mucho mejor que la multa que me venía encima.</p>
+        <div class="caso-result"><span style="color:var(--green)">🟢</span> Regularizada por $39.000</div>
+      </div>
+      <div class="caso-card yellow">
+        <div class="caso-top"><div class="caso-avatar caso-av-y">🚚</div><div class="caso-info"><h3>Rodrigo M.</h3><div class="caso-role">Flete con camioneta · Maipú</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p class="caso-quote" style="margin-top:.75rem">Me llegó una multa de la DT por no tener contrato con mi ayudante. Los abogados de Liza prepararon mi defensa por $79.000 y la redujeron a la mitad. Ahora tengo el Plan Escudo para no volver a pasar esto.</p>
+        <div class="caso-result"><span style="color:var(--yellow)">🟡</span> Multa reducida 50%</div>
+      </div>
+      <div class="caso-card green">
+        <div class="caso-top"><div class="caso-avatar caso-av-g">☕</div><div class="caso-info"><h3>Valentina S.</h3><div class="caso-role">Cafetería · 3 empleados · Ñuñoa</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p class="caso-quote" style="margin-top:.75rem">El diagnóstico me mostró que mis contratos estaban desactualizados. Con el Plan Blindado me renovaron todos los contratos y ahora tengo a mi abogada de cabecera disponible cada mes.</p>
+        <div class="caso-result"><span style="color:var(--green)">🟢</span> Cumplimiento al 91%</div>
+      </div>
+      <div class="caso-card green">
+        <div class="caso-top"><div class="caso-avatar" style="background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2)">🛍️</div><div class="caso-info"><h3>Francisca L.</h3><div class="caso-role">Tienda de ropa online · Santiago</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p class="caso-quote" style="margin-top:.75rem">Vendía por Instagram hace 3 años sin inicio de actividades. Pensé que iba a ser un caos regularizarme pero Liza me guió paso a paso. En una semana estaba al día con el SII.</p>
+        <div class="caso-result"><span style="color:var(--green)">🟢</span> Formalizada en 1 semana</div>
+      </div>
+      <div class="caso-card red">
+        <div class="caso-top"><div class="caso-avatar" style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2)">🏗️</div><div class="caso-info"><h3>Jorge P.</h3><div class="caso-role">Construcción y remodelaciones · Concepción</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p class="caso-quote" style="margin-top:.75rem">Tenía una deuda con la TGR de más de $1.500.000 y ya llegaba una orden de embargo. LegalizaIA tramitó el convenio en 48 horas y quedé pagando en 24 cuotas cómodas.</p>
+        <div class="caso-result"><span style="color:var(--green)">🟢</span> Convenio TGR gestionado</div>
+      </div>
+      <div class="caso-card yellow">
+        <div class="caso-top"><div class="caso-avatar" style="background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.2)">🍕</div><div class="caso-info"><h3>Andrés M.</h3><div class="caso-role">Delivery de comida · Valparaíso</div></div></div>
+        <div class="stars">★★★★★</div>
+        <p class="caso-quote" style="margin-top:.75rem">No sabía si necesitaba patente municipal para hacer delivery. El diagnóstico me aclaró todo en 5 minutos y con el Plan Escudo me avisa cada vez que algo está por vencer. Jamás más una multa.</p>
+        <div class="caso-result"><span style="color:var(--yellow)">🟡</span> Plan Escudo activo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section id="chat" class="chat-section">
+  <div class="section-inner chat-wrap">
+    <div style="text-align:center">
+      <div class="section-tag">Asistente Legal IA</div>
+      <h2 class="section-title">Habla con Liza ahora</h2>
+      <p style="color:var(--gray);font-size:16px;margin-top:1rem">Pregunta lo que quieras. Respuestas en lenguaje simple, sin jerga legal.</p>
+    </div>
+    <div class="chat-window">
+      <div class="chat-header">
+        <div class="liza-chat-avatar">⚖️<div class="liza-chat-online"></div></div>
+        <div><div class="chat-name">Liza · LegalizaIA</div><div class="chat-status">Disponible ahora</div></div>
+      </div>
+      <div class="chat-messages" id="chat-msgs">
+        <div class="msg msg-bot">
+          <div class="msg-bubble">¡Hola! Soy Liza 👋 Puedo ayudarte con tu diagnóstico legal, resolver dudas sobre tributario, laboral o permisos, o conectarte con un abogado para un trámite urgente. ¿Qué necesitas hoy?</div>
+          <div class="msg-time">ahora</div>
+        </div>
+      </div>
+      <div class="chat-typing" id="chat-typing">
+        <div class="typing-dots"><span></span><span></span><span></span></div>
+      </div>
+      <div class="chat-suggestions" id="chat-sugs">
+        <button class="chat-sug" onclick="useSug(this)">¿Estoy bien con el SII?</button>
+        <button class="chat-sug" onclick="useSug(this)">Me llegó una multa de la DT</button>
+        <button class="chat-sug" onclick="useSug(this)">¿Necesito patente comercial?</button>
+        <button class="chat-sug" onclick="useSug(this)">¿Qué pasa si un cliente pide devolución?</button>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chat-input" type="text" placeholder="Escríbele a Liza..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="btn-send" onclick="sendChat()">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq-section">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="section-tag">Preguntas frecuentes</div>
+      <h2 class="section-title">Sin letra chica</h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><h3>¿Puedo usar solo los trámites on-demand sin suscribirme?</h3><div class="faq-icon">+</div></div>
+        <div class="faq-a"><p>Sí, 100%. Los trámites on-demand están disponibles para todos los usuarios, incluso sin plan. Solo pagas por lo que necesitas resolver. La suscripción es opcional y está pensada para quienes quieren prevención continua.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><h3>¿Los abogados son reales o es todo IA?</h3><div class="faq-icon">+</div></div>
+        <div class="faq-a"><p>El diagnóstico y las guías son con IA. Los trámites on-demand y el Plan Blindado son gestionados por abogados reales del equipo de LegalizaIA, supervisados por profesionales colegiados en Chile.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><h3>¿Cuánto tarda un trámite on-demand?</h3><div class="faq-icon">+</div></div>
+        <div class="faq-a"><p>Depende del trámite. Para el convenio TGR, la solicitud queda presentada en 48 horas hábiles — la TGR tiene sus propios plazos de respuesta (días a semanas). Para la multa DT, el escrito de defensa se presenta antes del vencimiento de tu plazo legal. Para la constitución de empresa, el proceso se inicia en 48 horas y la empresa queda constituida en 5 a 10 días hábiles según el SII y notaría.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><h3>¿Puedo cancelar la suscripción cuando quiera?</h3><div class="faq-icon">+</div></div>
+        <div class="faq-a"><p>Sí. Los planes son mes a mes, sin permanencia mínima ni cargos por cancelación. Cancelas desde tu panel en cualquier momento y el acceso se mantiene hasta el fin del período pagado.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><h3>¿LegalizaIA reemplaza a un abogado?</h3><div class="faq-icon">+</div></div>
+        <div class="faq-a"><p>Para el 80% de las necesidades legales de una PYME, sí. Para casos muy complejos o litigios, el Plan Blindado te conecta con un abogado real que puede escalar el caso si es necesario.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-tag">¿Listo?</div>
+    <h2>Opera en <em>verde.</em><br>Desde hoy.</h2>
+    <p>Empieza con el diagnóstico gratis. Si tienes algo urgente, resuélvelo por un precio fijo. Si quieres tranquilidad todos los meses, activa un plan.</p>
+    <div class="cta-btns">
+      <a href="#diagnostico" class="btn-primary">🚦 Diagnóstico gratis</a>
+      <a href="#tramites" class="btn-secondary">⚡ Resolver trámite urgente</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="#" class="nav-logo" style="display:inline-flex;margin-bottom:.5rem">
+        <div class="nav-lights"><div class="nav-light nl-r"></div><div class="nav-light nl-y"></div><div class="nav-light nl-g"></div></div>
+        <span class="nav-brand">Legaliza<em>IA</em></span>
+      </a>
+      <p class="footer-copy" style="margin-top:.5rem">© 2025 LegalizaIA · Tu asesora legal IA para Chile</p>
+    </div>
+    <div class="footer-links">
+      <a href="#">Términos</a><a href="#">Privacidad</a><a href="#faq">FAQ</a><a href="#chat">Contacto</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const diagQs=[
+  {q:'¿Tu negocio tiene inicio de actividades en el SII?',opts:['Sí, está vigente y al día','Lo inicié pero no sé si sigue activo','No lo he realizado','No sé qué es eso'],s:[0,2,3,3]},
+  {q:'¿Estás al día con tus declaraciones mensuales al SII (IVA, PPM o Formulario 29)?',opts:['Sí, siempre las presento a tiempo','A veces me atraso pero las presento igual','Tengo declaraciones pendientes o atrasadas','No sé qué es el Formulario 29'],s:[0,1,3,3]},
+  {q:'¿Emites boleta o factura electrónica por el 100% de tus ventas o servicios?',opts:['Sí, siempre por cada venta','Solo a veces o cuando el cliente lo pide','Recibo pagos por transferencia sin emitir nada','No emito boletas ni facturas'],s:[0,2,3,3]},
+  {q:'¿Tus trabajadores o ayudantes tienen contrato de trabajo firmado?',opts:['Sí, todos con contrato vigente','Trabajo solo, no tengo empleados','Algunos tienen contrato y otros no','Tengo ayudantes o colaboradores sin contrato'],s:[0,0,2,3]},
+  {q:'¿Tienes las cotizaciones previsionales (AFP y salud) de tus trabajadores al día?',opts:['Sí, al día todos los meses','No tengo trabajadores','Tengo algunos meses atrasados','No las pago o no sé cómo hacerlo'],s:[0,0,2,3]},
+  {q:'¿Tienes patente comercial o permiso municipal de operación vigente?',opts:['Sí, está pagada y vigente','Tengo local pero no he tramitado la patente','Trabajo desde casa o de forma digital','No sé si necesito una'],s:[0,3,1,2]},
+  {q:'¿Tus clientes tienen acceso a una política de devolución o términos y condiciones claros?',opts:['Sí, está publicada en mi sitio o local','No, pero nunca he tenido problemas','No tengo y no sabía que era necesario'],s:[0,1,2]},
+  {q:'¿Has recibido alguna denuncia o reclamo formal de un cliente (SERNAC, Juzgado de Policía Local o redes sociales)?',opts:['No, nunca','Sí, tuve un reclamo pero lo resolví','Sí, tengo una denuncia activa sin resolver','Sí, y no supe cómo responder'],s:[0,1,3,3]}
+];
+let dCurr=0,dScore=0,dAns=[];
+
+function diagRender(){
+  const q=diagQs[dCurr];
+  document.getElementById('diag-step-label').textContent=`Pregunta ${dCurr+1} de ${diagQs.length}`;
+  document.getElementById('diag-prog').style.width=`${((dCurr+1)/diagQs.length)*100}%`;
+  document.getElementById('diag-q').textContent=q.q;
+  document.getElementById('diag-opts').innerHTML=q.opts.map((o,i)=>`<button class="diag-opt" onclick="diagSel(this,${i})">${o}</button>`).join('');
+  document.getElementById('btn-diag-next').disabled=true;
+  document.getElementById('btn-diag-next').textContent=dCurr===diagQs.length-1?'Ver mi diagnóstico →':'Siguiente →';
+}
+
+function diagSel(el,i){
+  document.querySelectorAll('.diag-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');dAns[dCurr]=i;
+  document.getElementById('btn-diag-next').disabled=false;
+}
+
+function diagNext(){
+  dScore+=diagQs[dCurr].s[dAns[dCurr]];dCurr++;
+  if(dCurr>=diagQs.length){showLoading(showDiagResult);}
+  else{diagRender();}
+}
+
+function showDiagResult(){
+  document.getElementById('diag-quiz-area').style.display='none';
+  document.getElementById('diag-result').style.display='block';
+  let title,sub,ctap,ctab,lights;
+  if(dScore<=2){
+    title='¡Tu negocio está en verde! 🟢';sub='Tu situación legal es sólida. Te recomendamos activar alertas para mantener ese estado.';
+    ctap='Activa el Plan Escudo para que Liza te avise cuando algo esté por vencer.';ctab='Ver Plan Escudo';
+    lights=[{c:'#EF4444',op:.1},{c:'#FACC15',op:.1},{c:'#22C55E',op:1}];
+  }else if(dScore<=5){
+    title='Hay puntos que revisar ⚠️';sub='Tu negocio tiene aspectos pendientes. Mejor resolverlos antes de que llegue la fiscalización.';
+    ctap='Puedes resolver cada punto con un trámite on-demand por precio fijo.';ctab='Ver trámites disponibles';
+    lights=[{c:'#EF4444',op:.1},{c:'#FACC15',op:1},{c:'#22C55E',op:.1}];
+  }else{
+    title='Tu negocio tiene riesgos legales 🔴';sub='Estás expuesto a multas. Lo bueno: se pueden resolver rápido y por un precio fijo.';
+    ctap='Habla con Liza ahora — te dice qué trámite resolver primero y cuánto cuesta.';ctab='Hablar con Liza';
+    lights=[{c:'#EF4444',op:1},{c:'#FACC15',op:.1},{c:'#22C55E',op:.1}];
+  }
+  document.getElementById('res-title').textContent=title;
+  document.getElementById('res-sub').textContent=sub;
+  document.getElementById('res-semaforo').innerHTML=lights.map(l=>`<div class="result-light" style="background:${l.c};opacity:${l.op};border:2px solid ${l.c}"></div>`).join('');
+  const areaData=[{n:'Tributario',idxs:[0,1]},{n:'Laboral',idxs:[2]},{n:'Permisos municipales',idxs:[3]},{n:'Cumplimiento general',idxs:[4]}];
+  document.getElementById('res-areas').innerHTML=areaData.map(a=>{
+    const s=a.idxs.reduce((sum,i)=>sum+diagQs[i].s[dAns[i]||0],0);
+    const max=a.idxs.reduce((sum,i)=>sum+Math.max(...diagQs[i].s),0);
+    const ratio=max?s/max:0;
+    const c=ratio===0?'#22C55E':ratio<=0.5?'#FACC15':'#EF4444';
+    const st=ratio===0?'Al día':ratio<=0.5?'Revisar':'Atención urgente';
+    return `<div class="result-area"><div class="result-area-dot" style="background:${c}"></div><div class="result-area-info"><h4>${a.n}</h4><p style="color:${c};font-size:12px">${st}</p></div></div>`;
+  }).join('');
+  document.getElementById('res-cta-p').textContent=ctap;
+  document.getElementById('res-cta-btn').textContent=ctab;
+}
+
+function diagRestart(){
+  dCurr=0;dScore=0;dAns=[];
+  document.getElementById('diag-quiz-area').style.display='block';
+  document.getElementById('diag-result').style.display='none';
+  diagRender();
+}
+
+function showLoading(cb){
+  const ol=document.getElementById('loading');
+  const msgs=['Analizando tu negocio...','Liza está evaluando 7 áreas...','Generando tu semáforo...'];
+  let i=0;ol.classList.add('show');
+  const itv=setInterval(()=>{i++;if(i<msgs.length){document.getElementById('loading-text').textContent=msgs[i];}else{clearInterval(itv);ol.classList.remove('show');cb();}},700);
+}
+
+const chatReplies={
+  'sii':['Para saber si estás bien con el SII lo más importante es: ¿tienes inicio de actividades? ¿Estás emitiendo boletas electrónicas por todas tus ventas? ¿Tienes al día tus declaraciones mensuales de IVA?','Si alguna respuesta es "no", puedo ayudarte a regularizarlo. El trámite de inicio de actividades cuesta $39.000 con LegalizaIA y lo iniciamos en 48 horas hábiles. ¿Quieres que lo gestionemos?'],
+  'multa':['Entiendo, una multa de la DT puede ser estresante. Lo importante es actuar rápido — tienes un plazo para presentar tu defensa.','Con LegalizaIA, por $79.000 un abogado prepara tu respuesta formal y la presenta dentro del plazo. Hemos logrado reducir o eliminar multas en la mayoría de los casos. ¿Quieres que lo revisemos?'],
+  'patente':['La patente comercial es obligatoria si tienes local físico o atiendes clientes presencialmente. La tramita tu municipio y se paga en enero y julio.','Si aún no la tienes, LegalizaIA la gestiona por $45.000. ¿Tienes local físico o trabajas de forma digital?'],
+  'devolución':['Según la Ley del Consumidor, los clientes tienen derecho a devolución si el producto tiene un defecto. Para ventas online también tienen 10 días de retracto desde que reciben el producto.','Si ya tienes una denuncia en el SERNAC, por $35.000 un abogado de LegalizaIA prepara tu respuesta formal. ¿Es una consulta preventiva o ya tienes una denuncia activa?'],
+  'default':['Esa es una buena consulta. Para darte la respuesta más precisa, ¿puedes contarme un poco más sobre tu tipo de negocio y el problema específico?','También puedes hacer el diagnóstico gratuito arriba — te muestra en 5 minutos todas las áreas que deberías revisar.']
+};
+
+function getReply(msg){
+  const m=msg.toLowerCase();
+  if(m.includes('sii')||m.includes('inicio')||m.includes('actividades')||m.includes('boleta'))return chatReplies.sii;
+  if(m.includes('multa')||m.includes('dt')||m.includes('dirección del trabajo')||m.includes('llegó'))return chatReplies.multa;
+  if(m.includes('patente')||m.includes('municipal')||m.includes('permiso'))return chatReplies.patente;
+  if(m.includes('devolución')||m.includes('retracto')||m.includes('sernac')||m.includes('cliente'))return chatReplies.devolución;
+  return chatReplies.default;
+}
+
+function addMsg(text,role){
+  const box=document.getElementById('chat-msgs');
+  const d=document.createElement('div');
+  d.className=`msg msg-${role}`;
+  d.innerHTML=`<div class="msg-bubble">${text}</div><div class="msg-time">ahora</div>`;
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+
+function sendChat(){
+  const inp=document.getElementById('chat-input');
+  const msg=inp.value.trim();if(!msg)return;
+  addMsg(msg,'user');inp.value='';
+  document.getElementById('chat-sugs').style.display='none';
+  const typing=document.getElementById('chat-typing');
+  typing.style.display='flex';document.getElementById('chat-msgs').scrollTop=99999;
+  const replies=getReply(msg);let i=0;
+  function showNext(){
+    if(i===0)typing.style.display='none';
+    if(i<replies.length){addMsg(replies[i],'bot');i++;if(i<replies.length){typing.style.display='flex';setTimeout(showNext,1200);}}
+  }
+  setTimeout(showNext,1000);
+}
+
+function useSug(el){document.getElementById('chat-input').value=el.textContent;sendChat();}
+function toggleFaq(el){el.parentElement.classList.toggle('open');}
+diagRender();
+
+// MVP FLOWS
+function toggleMvp(id){
+  const flow=document.getElementById('flow-'+id);
+  const toggle=document.getElementById('toggle-'+id);
+  const isOpen=flow.style.display!=='none';
+  ['tgr','dt','const'].forEach(t=>{
+    document.getElementById('flow-'+t).style.display='none';
+    document.getElementById('toggle-'+t).classList.remove('open');
+  });
+  if(!isOpen){flow.style.display='block';toggle.classList.add('open');}
+}
+
+function stepDone(prefix,step){
+  const dot=document.getElementById(prefix+'-d'+step);
+  if(dot){dot.classList.remove('active');dot.classList.add('done');}
+  const next=document.getElementById(prefix+'-d'+(step+1));
+  if(next){next.classList.add('active');}
+}
+
+// TGR FLOW
+let tgrData={};
+function tgrSel(el,val){
+  document.querySelectorAll('#tgr-s1 .mvp-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');tgrData.monto=val;
+  setTimeout(()=>{
+    document.getElementById('tgr-s1').style.display='none';
+    document.getElementById('tgr-s2').style.display='block';
+    stepDone('tgr',1);
+  },400);
+}
+function tgrS2(el,val){
+  document.querySelectorAll('#tgr-s2 .mvp-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');tgrData.tiempo=val;
+  setTimeout(()=>{
+    document.getElementById('tgr-s2').style.display='none';
+    document.getElementById('tgr-s3').style.display='block';
+    stepDone('tgr',2);
+  },400);
+}
+function tgrS3(el,val){
+  document.querySelectorAll('#tgr-s3 .mvp-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');tgrData.estado=val;
+  setTimeout(()=>{
+    document.getElementById('tgr-s3').style.display='none';
+    stepDone('tgr',3);
+    let urgencia='',cond='';
+    if(val==='embargo')urgencia='<strong>⚠️ Caso urgente:</strong> Hay una orden de embargo activa. El abogado debe actuar hoy. ';
+    else if(val==='notif')urgencia='<strong>Notificación recibida:</strong> Tienes un plazo legal vigente. ';
+    if(tgrData.tiempo==='mas2')cond='Por el tiempo acumulado, puedes optar a la <strong>condonación máxima de hasta el 100% de multas e intereses</strong>. ';
+    else if(tgrData.tiempo==='6-24')cond='Puedes optar a una <strong>condonación parcial de intereses</strong> según las normas vigentes de la TGR. ';
+    document.getElementById('tgr-result-box').innerHTML=`${urgencia}${cond}Liza ya tiene la información necesaria para que el abogado calcule tu convenio en hasta <strong>48 cuotas</strong> y lo presente ante la TGR.`;
+    document.getElementById('tgr-s4').style.display='block';
+  },400);
+}
+
+// DT FLOW
+let dtData={};
+function dtSel(el,val){
+  document.querySelectorAll('#dt-s1 .mvp-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');dtData.motivo=val;
+  setTimeout(()=>{
+    document.getElementById('dt-s1').style.display='none';
+    document.getElementById('dt-s2').style.display='block';
+    stepDone('dt',1);
+  },400);
+}
+function dtS2(el,val){
+  document.querySelectorAll('#dt-s2 .mvp-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');dtData.plazo=val;
+  setTimeout(()=>{
+    document.getElementById('dt-s2').style.display='none';
+    document.getElementById('dt-s3').style.display='block';
+    stepDone('dt',2);
+  },400);
+}
+function dtFileSelected(input){
+  if(input.files&&input.files[0]){
+    const name=input.files[0].name;
+    document.getElementById('dt-upload-zone').innerHTML=`<div style="font-size:32px;margin-bottom:.75rem">✅</div><p style="font-size:14px;font-weight:600;color:var(--green)">${name} cargado</p><p style="font-size:12px;color:var(--gray)">Liza lo analizará junto al abogado</p>`;
+    dtData.archivo=name;
+    setTimeout(()=>showDtResult(),600);
+  }
+}
+function dtSkipFile(){dtData.archivo=null;showDtResult();}
+function showDtResult(){
+  document.getElementById('dt-s3').style.display='none';
+  stepDone('dt',3);
+  const motivos={
+    contrato:'Art. 9 Código del Trabajo — trabajador sin contrato. El abogado argumentará la buena fe y regularización inmediata.',
+    cotiz:'Arts. 19 y 58 Código del Trabajo — cotizaciones impagas. Se puede negociar convenio de pago con reducción de multa.',
+    asist:'Art. 33 Código del Trabajo — no registro de asistencia. Alta probabilidad de reducción si acreditas el sistema usado.',
+    otro:'El abogado revisará la notificación e identificará los artículos infringidos para estructurar la mejor defensa.'
+  };
+  let urgMsg=dtData.plazo==='hoy'?'<strong>🔴 URGENTE:</strong> Tu caso fue marcado como prioritario. El abogado te llama en la próxima hora hábil. ':
+    dtData.plazo==='semana'?'<strong>⚠️ Esta semana:</strong> Tu caso entra a la cola prioritaria. ':
+    '<strong>Caso normal:</strong> Tienes tiempo suficiente para preparar una defensa sólida. ';
+  document.getElementById('dt-result-box').innerHTML=`${urgMsg}<br><br><strong>Análisis preliminar de Liza:</strong> ${motivos[dtData.motivo]||motivos.otro}`;
+  document.getElementById('dt-s4').style.display='block';
+}
+
+// CONSTITUCIÓN FLOW
+let constData={};
+function constSel(el,val){
+  document.querySelectorAll('#const-s1 .mvp-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');constData.rubro=val;
+  setTimeout(()=>{
+    document.getElementById('const-s1').style.display='none';
+    document.getElementById('const-s2').style.display='block';
+    stepDone('const',1);
+  },400);
+}
+function constS2(el,val){
+  document.querySelectorAll('#const-s2 .mvp-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');constData.socios=val;
+  setTimeout(()=>{
+    document.getElementById('const-s2').style.display='none';
+    stepDone('const',2);
+    const tipos={
+      solo:'<strong>SpA (Sociedad por Acciones)</strong> — ideal para ti. Una sola persona, sin socios. Responsabilidad limitada a tu aporte. La más usada por emprendedores.',
+      socios:'<strong>SRL (Sociedad de Responsabilidad Limitada)</strong> — recomendada para 2 a 5 socios. Define los porcentajes de cada uno.',
+      familia:'<strong>SRL Familiar</strong> — perfecta para empresa familiar. Incluye cláusulas de transferencia entre herederos.'
+    };
+    const rubros={
+      comercio:'El objeto social incluirá compraventa de bienes, importación, exportación y distribución.',
+      servicios:'El objeto social incluirá prestación de servicios profesionales y asesorías.',
+      gastronomia:'El objeto social incluirá elaboración y venta de alimentos, restauración y catering.',
+      otro:'El abogado definirá el objeto social más amplio posible para tu rubro.'
+    };
+    document.getElementById('const-analysis').innerHTML=`
+      <div class="mvp-liza-header">
+        <div class="mvp-liza-avatar">⚖️</div>
+        <div><div class="mvp-liza-name">Liza · Análisis completado</div><div style="font-size:12px;color:var(--gray)">Basado en tus respuestas</div></div>
+      </div>
+      <p style="font-size:13px;color:var(--gray2);line-height:1.75;margin-bottom:.75rem"><strong style="color:var(--white)">Tipo de empresa recomendada:</strong><br>${tipos[constData.socios]||tipos.solo}</p>
+      <p style="font-size:13px;color:var(--gray2);line-height:1.75"><strong style="color:var(--white)">Objeto social:</strong><br>${rubros[constData.rubro]||rubros.otro}</p>
+      <div style="margin-top:.75rem;padding:.75rem;background:rgba(34,197,94,.06);border-radius:var(--radius);font-size:13px;color:var(--gray2)">El abogado revisará estos estatutos, asistirá a la firma notarial y gestionará el RUT e inicio de actividades en el SII — todo incluido en el precio.</div>
+    `;
+    document.getElementById('const-s3').style.display='block';
+  },400);
+}
+
+// SUBMIT HANDLER
+function submitTramite(tipo,nombre){
+  const campos={
+    tgr:{nombre:'tgr-nombre',rut:'tgr-rut',fono:'tgr-fono',step:'tgr-s4'},
+    dt:{nombre:'dt-nombre',rut:'dt-rut',fono:'dt-fono',step:'dt-s4'},
+    const:{nombre:'const-nombre',rut:'const-rut',fono:'const-fono',step:'const-s3'}
+  };
+  const c=campos[tipo];
+  const nom=document.getElementById(c.nombre).value.trim();
+  const rut=document.getElementById(c.rut).value.trim();
+  const fono=document.getElementById(c.fono).value.trim();
+  if(!nom||!fono){alert('Por favor ingresa tu nombre y teléfono para continuar.');return;}
+  document.getElementById(c.step).innerHTML=`
+    <div class="mvp-confirm">
+      <div class="mvp-confirm-icon">🎉</div>
+      <h3>¡Solicitud recibida!</h3>
+      <p>Hola <strong>${nom}</strong>, tu solicitud de <strong>${nombre}</strong> fue registrada exitosamente.<br><br>
+      Un abogado de LegalizaIA te contactará en el <strong>día hábil siguiente</strong> al número <strong>${fono}</strong> para coordinar el pago y los próximos pasos.<br><br>
+      <span style="color:var(--green)">🟢 Tu caso ya está en manos del equipo.</span></p>
+    </div>
+  `;
+  stepDone(tipo,3);
+  const d4=document.getElementById(tipo+'-d4');
+  if(d4){d4.classList.add('active');}
+}
+</script>
+</body>
+</html>
